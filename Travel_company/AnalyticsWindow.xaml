@@ -1,0 +1,60 @@
+﻿<Window x:Class="Travel_company.AnalyticsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Аналітика" Height="500" Width="600"
+        WindowStartupLocation="CenterOwner"
+        Background="#F0F4F8">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#2563EB">
+            <TextBlock Text="Аналітика" FontSize="16" FontWeight="Bold"
+                       Foreground="White" VerticalAlignment="Center" Margin="24,0"/>
+        </Border>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Margin="24">
+
+                <!-- Найдешевші путівки -->
+                <TextBlock Text="Найдешевші путівки" FontSize="14"
+                           FontWeight="Bold" Foreground="#2563EB" Margin="0,0,0,8"/>
+                <DataGrid x:Name="dgCheapest" AutoGenerateColumns="False"
+                          IsReadOnly="True" CanUserResizeRows="False"
+                          HeadersVisibility="Column" Margin="0,0,0,20" MaxHeight="150">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Напрям" Binding="{Binding Destination.Name}" Width="150"/>
+                        <DataGridTextColumn Header="Ціна" Binding="{Binding Price, StringFormat={}{0:N2}}" Width="100"/>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding DepartureDate, StringFormat={}{0:dd.MM.yyyy}}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Найближчі путівки -->
+                <TextBlock Text="Путівки з найближчою датою" FontSize="14"
+                           FontWeight="Bold" Foreground="#2563EB" Margin="0,0,0,8"/>
+                <DataGrid x:Name="dgSoonest" AutoGenerateColumns="False"
+                          IsReadOnly="True" CanUserResizeRows="False"
+                          HeadersVisibility="Column" Margin="0,0,0,20" MaxHeight="150">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Напрям" Binding="{Binding Destination.Name}" Width="150"/>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding DepartureDate, StringFormat={}{0:dd.MM.yyyy}}" Width="120"/>
+                        <DataGridTextColumn Header="Ціна" Binding="{Binding Price, StringFormat={}{0:N2}}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Напрями з найбільшою кількістю путівок -->
+                <TextBlock Text="Напрями з найбільшою кількістю путівок" FontSize="14"
+                           FontWeight="Bold" Foreground="#2563EB" Margin="0,0,0,8"/>
+                <ListBox x:Name="lbPopular" Margin="0,0,0,20" MaxHeight="120"/>
+
+                <!-- Напрями з найдорожчою середньою ціною -->
+                <TextBlock Text="Напрями з найдорожчою середньою ціною" FontSize="14"
+                           FontWeight="Bold" Foreground="#2563EB" Margin="0,0,0,8"/>
+                <ListBox x:Name="lbExpensive" Margin="0,0,0,20" MaxHeight="120"/>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
